@@ -22,6 +22,18 @@ The repository has conventions, set out in `CONTRIBUTING.md` and the tool config
 | `CLAUDE.md` | Claude Code, and Copilot in VS Code if the `chat.useClaudeMdFile` setting is on |
 | `.github/copilot-instructions.md` | GitHub Copilot only |
 
+### What to look for
+
+These are all in `CONTRIBUTING.md`:
+
+- A NumPy docstring that gives the unit of every quantity
+- `@validate_records` on the function, rather than its own input checks
+- Units at the end of names, such as `longest_days`
+- A named constant, such as `DRY_DAY_THRESHOLD_MM`, instead of a bare `0.0`
+- The function added to `__init__.py` and `__all__`
+- Tests in `tests/test_stats.py`, named `test_<function>_<behaviour>`
+- A line under Unreleased in `CHANGELOG.md`
+
 ### Demo
 
 1. **New chat.** With no instructions file, ask:
@@ -38,7 +50,7 @@ The repository has conventions, set out in `CONTRIBUTING.md` and the tool config
 
    Watch which files it reads and edits, and which commands it asks to run.
 
-2. Compare the result with `CONTRIBUTING.md`, then **discard** the agent's changes.
+2. Check the result against **What to look for**, then **discard** the agent's changes.
 
 3. **New chat.** Ask:
 
@@ -63,7 +75,7 @@ The repository has conventions, set out in `CONTRIBUTING.md` and the tool config
    Add a function to `src/rainfall/stats.py` that returns the longest run of consecutive dry days (0 mm).
    ```
 
-2. Compare the result with the one from step 1 of the demo. Which of the four rules does it follow now? Then **discard** the changes.
+2. Check it against **What to look for** again. What's different from the first attempt? Then **discard** the changes.
 
 ## Part 2: Slash commands and skills
 
