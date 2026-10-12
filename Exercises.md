@@ -155,7 +155,7 @@ A hook runs a command at a fixed point in every agent session. Copilot reads hoo
 
 ### Demo
 
-1. Create `.github/hooks/tests.json`, and commit it. It runs the tests every time the agent finishes and saves the results to `test-results.txt`:
+1. Create `.github/hooks/tests.json`, and commit it. It runs the tests every time the agent finishes. If any fail, the output is saved to `failing-tests.txt`; if they all pass, the file is deleted:
 
    ```json
    {
@@ -164,7 +164,7 @@ A hook runs a command at a fixed point in every agent session. Copilot reads hoo
        "agentStop": [
          {
            "type": "command",
-           "bash": "python -m pytest -q > test-results.txt 2>&1 || true",
+           "bash": "python -m pytest -q > failing-tests.txt 2>&1 && rm -f failing-tests.txt || true",
            "timeoutSec": 120
          }
        ]
@@ -178,7 +178,7 @@ A hook runs a command at a fixed point in every agent session. Copilot reads hoo
    Write a test for `moving_average` that checks the last window is included. Don't change `src/rainfall/stats.py`.
    ```
 
-   When the agent finishes, open `test-results.txt`: the new test fails. The existing test passed all along, because it only checks that the result isn't empty.
+   When the agent finishes, `failing-tests.txt` appears: the new test fails. The existing test passed all along, because it only checks that the result isn't empty.
 
 3. In the same chat, ask:
 
@@ -186,7 +186,7 @@ A hook runs a command at a fixed point in every agent session. Copilot reads hoo
    Fix `moving_average` so the new test passes.
    ```
 
-   When it finishes, `test-results.txt` shows every test passing.
+   When it finishes, `failing-tests.txt` is gone: every test passes.
 
 ### Your turn
 
@@ -200,7 +200,7 @@ The docstring for `total_rain` says its date range is inclusive.
    Write a test for `total_rain` based only on its docstring. Don't change `src/rainfall/stats.py`.
    ```
 
-   When the agent finishes, open `test-results.txt`: the new test should fail.
+   When the agent finishes, `failing-tests.txt` should appear, showing the new test failing.
 
 3. In the same chat, ask:
 
@@ -208,7 +208,7 @@ The docstring for `total_rain` says its date range is inclusive.
    Fix `total_rain` so the new test passes.
    ```
 
-   Then check `test-results.txt` again.
+   Then check that `failing-tests.txt` is gone.
 
 ## Part 4: MCP
 
@@ -270,7 +270,7 @@ If your Copilot licence comes through your institution (Copilot Business or Ente
    Read the open issue about `mean` and reproduce the problem.
    ```
 
-3. In the same chat, ask for a failing test, check it fails in `test-results.txt`, then ask for the fix:
+3. In the same chat, ask for a failing test, check that `failing-tests.txt` appears, then ask for the fix:
 
    ```text
    Write a test that fails because of this bug. Don't change `src/rainfall/stats.py`.
@@ -315,7 +315,7 @@ an `Assisted-by:` trailer.
 
 ### Your turn
 
-1. In the Source Control view, stage your `mean` fix from Part 4 and its test, but not `test-results.txt`.
+1. In the Source Control view, stage your `mean` fix from Part 4 and its test.
 
 2. Commit it with a message like this:
 
