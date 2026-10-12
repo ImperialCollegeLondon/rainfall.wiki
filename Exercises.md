@@ -57,9 +57,11 @@ The repository has conventions, set out in `CONTRIBUTING.md` and the tool config
    Add a function to `src/rainfall/stats.py` that returns the longest run of consecutive dry days (0 mm), and include it in the summary that the `rainfall` command prints. Add tests.
    ```
 
+5. Compare the result with the one from step 1. Which of the four rules does it follow now?
+
 ### Your turn
 
-Do steps 3 and 4 of the demo yourself, and check whether the result follows the four rules.
+Find something the agent still got wrong, add a line about it to `AGENTS.md`, and try the request from step 4 again in a new chat.
 
 ## Part 2: Slash commands and skills
 
@@ -235,7 +237,7 @@ If your Copilot licence comes through your institution (Copilot Business or Ente
 
 ### Your turn
 
-1. Create `.vscode/mcp.json` with the read-only URL, then start the server and sign in:
+1. If you haven't already, create `.vscode/mcp.json` with the read-only URL, then start the server and sign in:
 
    ```json
    {
