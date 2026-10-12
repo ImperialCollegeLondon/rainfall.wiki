@@ -30,7 +30,7 @@ Make sure **Agent** is selected in the dropdown in the chat box. It edits files,
 
 2. Compare the result with `CONTRIBUTING.md`, then select **Undo** in the chat view to reject the agent's changes. Check the Source Control view, and discard anything left over.
 
-3. Still in **Agent**, ask:
+3. Start a new chat with **+**, and ask:
 
    > Create an `AGENTS.md` for this repository from `CONTRIBUTING.md` and `pyproject.toml`. Keep it short: how to run the checks, and the conventions you couldn't work out from the code.
 
@@ -41,15 +41,15 @@ Make sure **Agent** is selected in the dropdown in the chat box. It edits files,
    - A bug fix needs a test that fails without the fix
    - Changes a user would notice get a line under Unreleased in `CHANGELOG.md`
 
-4. Then ask for something larger:
+4. Start another new chat, and ask for something larger:
 
    > Add the longest dry spell to the stats module and to the summary that the `rainfall` command prints, with tests.
 
 ### Your turn
 
-1. Ask **Agent** to create an `AGENTS.md`, with the prompt from step 3 of the demo.
+1. In a new chat, ask Copilot to create an `AGENTS.md`, with the prompt from step 3 of the demo.
 2. Check it against the four rules in step 3 of the demo, and add any that are missing.
-3. In **Agent**, give Copilot the larger request from step 4 and check whether the result follows the rules that apply.
+3. In another new chat, give Copilot the larger request from step 4 and check whether the result follows the rules that apply.
 
 ## Part 2: Slash commands and skills
 
