@@ -164,7 +164,7 @@ A hook runs a command at a fixed point in every agent session. Copilot reads hoo
        "agentStop": [
          {
            "type": "command",
-           "command": "python -m pytest -q > test-results.txt 2>&1 || true",
+           "bash": "python -m pytest -q > test-results.txt 2>&1 || true",
            "timeoutSec": 120
          }
        ]
