@@ -50,7 +50,7 @@ The repository has conventions, set out in `CONTRIBUTING.md` and the tool config
 
    - Thresholds are module-level constants ending with their unit, such as `WET_DAY_THRESHOLD_MM`
    - New public functions are added to `src/rainfall/__init__.py` and `__all__`
-   - A bug fix needs a test that fails without the fix
+   - New functions need tests, and a bug fix needs a test that fails without the fix
    - Changes a user would notice get a line under Unreleased in `CHANGELOG.md`
 
    Then commit `AGENTS.md`, with a message such as `docs: add AGENTS.md`.
