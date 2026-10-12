@@ -16,7 +16,7 @@ The repository has conventions, set out in `CONTRIBUTING.md` and the tool config
 
 | File | Read by |
 |---|---|
-| `AGENTS.md` | Copilot, Codex and many other agents ([agents.md](https://agents.md)) |
+| `AGENTS.md` | Copilot, Claude, Codex and many other agents ([agents.md](https://agents.md)) |
 | `CLAUDE.md` | Claude Code, and Copilot in VS Code if the `chat.useClaudeMdFile` setting is on |
 | `.github/copilot-instructions.md` | GitHub Copilot only |
 
