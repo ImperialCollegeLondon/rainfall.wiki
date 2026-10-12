@@ -55,14 +55,7 @@ Make sure **Agent** is selected in the dropdown in the chat box. It edits files,
 
 A skill is a folder containing a `SKILL.md` file: a name, a description and instructions, in the open [Agent Skills](https://agentskills.io/specification) format. Copilot reads skills from `.github/skills/`.
 
-Two settings in a skill's frontmatter decide how it's used:
-
-| Setting | Effect |
-|---|---|
-| `disable-model-invocation: true` | Only you can run it, as a `/` command |
-| `user-invocable: false` | Only the agent can load it, when a task matches its description |
-
-With neither setting, both can use it.
+You can run a skill yourself by typing `/` and its name. The agent can also load it by itself: it compares your request with each skill's description, so the description should say what the skill is for and when to use it.
 
 ### Demo: a slash command
 
@@ -73,7 +66,6 @@ Create `.github/skills/release/SKILL.md`:
 name: release
 description: Prepare a new release of the rainfall package, following the release steps in CONTRIBUTING.md.
 argument-hint: <version, for example 0.4.0>
-disable-model-invocation: true
 ---
 
 # Release rainfall
@@ -91,25 +83,34 @@ In Copilot Chat, type `/release 0.4.0` and review the changes it makes. Then sel
 
 ### Your turn: a skill the agent picks up
 
-1. Create `.github/skills/add-statistic/SKILL.md`. Give it `user-invocable: false`, a description that says when to use it, and a checklist for adding a new function to `src/rainfall/stats.py`, taken from `CONTRIBUTING.md`. Start from this:
+1. Create `.github/skills/add-statistic/SKILL.md` with this checklist, taken from `CONTRIBUTING.md`:
 
    ```markdown
    ---
    name: add-statistic
    description: Use when adding a new statistic or other public function to the rainfall package.
-   user-invocable: false
    ---
 
    # Adding a statistic to rainfall
 
-   1. ...
+   1. Put the function in `src/rainfall/stats.py`, with records as the first argument.
+   2. Decorate it with `@validate_records` rather than checking the input in the function.
+   3. End every quantity's name with its unit, such as `window_days` and `total_mm`.
+   4. Put any threshold in a module-level constant ending with its unit, with a docstring.
+   5. Write a NumPy docstring that gives the unit of every quantity.
+   6. Raise an exception from `rainfall.exceptions` for bad input, such as a window longer than the records.
+   7. Add it to `rainfall/__init__.py` and `__all__`.
+   8. Add tests named `test_<function>_<behaviour>` to `tests/test_stats.py`.
+   9. Add a line under Unreleased in `CHANGELOG.md`.
+   10. Run `ruff check .`, `ruff format --check .`, `mypy` and `python -m pytest`.
    ```
 
-2. Without mentioning the skill or the conventions, ask Copilot:
+2. In a new chat, without mentioning the skill, ask Copilot:
 
    > Add a function that returns the highest total rainfall over any run of a given number of consecutive days.
 
-3. Check whether it loaded your skill, and whether the result follows your checklist.
+3. Check whether it read your `SKILL.md` (the chat lists the files it reads), and whether the result follows the checklist.
+4. If you have time, select **Undo**, change the description to something vague, such as `Rainfall helpers.`, and try the same request in a new chat.
 
 ## Part 3: Hooks
 
