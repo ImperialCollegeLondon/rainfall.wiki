@@ -51,13 +51,15 @@ The repository has conventions, set out in `CONTRIBUTING.md` and the tool config
    - A bug fix needs a test that fails without the fix
    - Changes a user would notice get a line under Unreleased in `CHANGELOG.md`
 
-4. **New chat.** Ask for the same function again, plus a change to the command-line tool:
+### Your turn
+
+1. **New chat.** Ask for the same function again, plus a change to the command-line tool:
 
    ```text
    Add a function to `src/rainfall/stats.py` that returns the longest run of consecutive dry days (0 mm), and include it in the summary that the `rainfall` command prints. Add tests.
    ```
 
-5. Compare the result with the one from step 1. Which of the four rules does it follow now?
+2. Compare the result with the one from step 1 of the demo. Which of the four rules does it follow now?
 
 ## Part 2: Slash commands and skills
 
