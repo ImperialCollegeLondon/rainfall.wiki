@@ -43,7 +43,7 @@ Make sure **Agent** is selected in the dropdown in the chat box. It edits files,
 
 4. Start another new chat, and ask for something larger:
 
-   > Add the longest dry spell to the stats module and to the summary that the `rainfall` command prints, with tests.
+   > Add a function to `src/rainfall/stats.py` that returns the longest run of consecutive dry days (0 mm), and include it in the summary that the `rainfall` command prints. Add tests.
 
 ### Your turn
 
