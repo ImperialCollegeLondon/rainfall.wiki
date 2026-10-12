@@ -10,6 +10,8 @@ Each part has a demo, which you can follow along with or just watch, then a shor
 
 **New chat** means select **+** at the top of the Chat view first, so the agent starts with no memory of earlier chats.
 
+**Discard** means undo the agent's changes in the Source Control view: select **Discard All Changes**. It throws away everything you haven't committed, so commit the files you want to keep first (stage them in the Source Control view, type a message and select **Commit**).
+
 ## Part 1: Instructions
 
 The repository has conventions, set out in `CONTRIBUTING.md` and the tool configuration in `pyproject.toml`. In this part you'll see how much of that the agent picks up without help, then give it an instructions file.
@@ -36,7 +38,7 @@ The repository has conventions, set out in `CONTRIBUTING.md` and the tool config
 
    Watch which files it reads and edits, and which commands it asks to run.
 
-2. Compare the result with `CONTRIBUTING.md`, then select **Undo** in the chat view to reject the agent's changes. Check the Source Control view, and discard anything left over.
+2. Compare the result with `CONTRIBUTING.md`, then **discard** the agent's changes.
 
 3. **New chat.** Ask:
 
@@ -51,6 +53,8 @@ The repository has conventions, set out in `CONTRIBUTING.md` and the tool config
    - A bug fix needs a test that fails without the fix
    - Changes a user would notice get a line under Unreleased in `CHANGELOG.md`
 
+   Then commit `AGENTS.md`, with a message such as `docs: add AGENTS.md`.
+
 ### Your turn
 
 1. **New chat.** Ask for the same function as in step 1 of the demo, now that there's an `AGENTS.md`:
@@ -59,7 +63,7 @@ The repository has conventions, set out in `CONTRIBUTING.md` and the tool config
    Add a function to `src/rainfall/stats.py` that returns the longest run of consecutive dry days (0 mm), with tests.
    ```
 
-2. Compare the result with the one from step 1 of the demo. Which of the four rules does it follow now?
+2. Compare the result with the one from step 1 of the demo. Which of the four rules does it follow now? Then **discard** the changes.
 
 ## Part 2: Slash commands and skills
 
@@ -69,7 +73,7 @@ You can run a skill yourself by typing `/` and its name. The agent can also load
 
 ### Demo: a slash command
 
-1. Create `.github/skills/release/SKILL.md`:
+1. Create `.github/skills/release/SKILL.md`, and commit it:
 
    ```markdown
    ---
@@ -96,11 +100,11 @@ You can run a skill yourself by typing `/` and its name. The agent can also load
    /release 0.4.0
    ```
 
-3. Review the changes it makes, then select **Undo** in the chat view.
+3. Review the changes it makes, then **discard** them.
 
 ### Your turn: a skill the agent picks up
 
-1. Create `.github/skills/add-statistic/SKILL.md`, a checklist taken from `CONTRIBUTING.md`:
+1. Create `.github/skills/add-statistic/SKILL.md`, a checklist taken from `CONTRIBUTING.md`, and commit it:
 
    ```markdown
    ---
@@ -131,7 +135,7 @@ You can run a skill yourself by typing `/` and its name. The agent can also load
 
 3. Check whether it read your `SKILL.md` (the chat lists the files it reads), and whether the result follows the checklist.
 
-4. If you have time, select **Undo**, change the description to something vague, such as `Rainfall helpers.`, and try the same request in a new chat.
+4. If you have time, **discard** the changes, change the description to something vague, such as `Rainfall helpers.`, and try the same request in a new chat.
 
 ## Part 3: Hooks
 
@@ -139,7 +143,7 @@ A hook runs a command at a fixed point in every agent session. Copilot reads hoo
 
 ### Demo
 
-1. Create `.github/hooks/tests.json`. It runs the tests every time the agent finishes and saves the results to `test-results.txt`:
+1. Create `.github/hooks/tests.json`, and commit it. It runs the tests every time the agent finishes and saves the results to `test-results.txt`:
 
    ```json
    {
@@ -176,7 +180,7 @@ A hook runs a command at a fixed point in every agent session. Copilot reads hoo
 
 The docstring for `total_rain` says its date range is inclusive.
 
-1. Create `.github/hooks/tests.json` as in step 1 of the demo, if you haven't already.
+1. If you haven't already, create and commit `.github/hooks/tests.json` as in step 1 of the demo.
 
 2. **New chat.** Ask:
 
@@ -299,7 +303,7 @@ an `Assisted-by:` trailer.
 
 ### Your turn
 
-1. In the Source Control view, stage only your `mean` fix from Part 4 and its test. Leave out `test-results.txt` and anything from earlier parts.
+1. In the Source Control view, stage your `mean` fix from Part 4 and its test, but not `test-results.txt`.
 
 2. Commit it with a message like this:
 
