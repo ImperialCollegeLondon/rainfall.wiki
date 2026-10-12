@@ -66,6 +66,7 @@ Create `.github/skills/release/SKILL.md`:
 name: release
 description: Prepare a new release of the rainfall package, following the release steps in CONTRIBUTING.md.
 argument-hint: <version, for example 0.4.0>
+disable-model-invocation: true  # only runs when you type /release
 ---
 
 # Release rainfall
@@ -89,6 +90,7 @@ In Copilot Chat, type `/release 0.4.0` and review the changes it makes. Then sel
    ---
    name: add-statistic
    description: Use when adding a new statistic or other public function to the rainfall package.
+   user-invocable: false  # the agent loads it; it isn't a / command
    ---
 
    # Adding a statistic to rainfall
