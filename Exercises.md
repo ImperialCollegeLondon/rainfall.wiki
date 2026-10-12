@@ -55,7 +55,7 @@ These are all in `CONTRIBUTING.md`:
 3. **New chat.** Ask:
 
    ```text
-   Create an `AGENTS.md` for this repository from `CONTRIBUTING.md` and `pyproject.toml`. Keep it short: how to run the checks, and the conventions you couldn't work out from the code.
+   Create an `AGENTS.md` for this repository from `CONTRIBUTING.md` and `pyproject.toml`. Keep it short but comprehensive: how to run the checks, and every convention a contributor needs to follow.
    ```
 
    Check that the file includes these four rules from `CONTRIBUTING.md`, and add any that are missing:
