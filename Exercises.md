@@ -1,8 +1,14 @@
 # AI-assisted coding: demos and exercises
 
-Each part starts with a demo, which you can follow on your own copy or just watch, followed by a short exercise. Work from the root of the `rainfall` repository. The prompts and file contents are also in `snippets.md` in the repository, to copy and paste.
+Each part has a demo, which you can follow along with or just watch, then a short exercise. Copy prompts and files from the boxes on this page with the copy button in their top-right corner.
 
-Everything happens in Copilot Chat in VS Code. Before you start, open the Chat view, start a new chat with **+**, and set the **Session Target** picker to **Copilot**. If the chat shows a **Sign in** button, select it and sign in with your GitHub account.
+## Before you start
+
+1. Open the `rainfall` repository in VS Code or a Codespace (see [Setup](Setup)).
+2. In the Chat view, set the **Session Target** picker to **Copilot**, and select **Sign in** if the chat shows it.
+3. Make sure **Agent** is selected in the dropdown in the chat box.
+
+**New chat** means select **+** at the top of the Chat view first, so the agent starts with no memory of earlier chats.
 
 ## Part 1: Instructions
 
@@ -16,23 +22,27 @@ The repository has conventions, set out in `CONTRIBUTING.md` and the tool config
 
 ### Demo
 
-Make sure **Agent** is selected in the dropdown in the chat box. It edits files, runs commands and keeps going until it decides the task is done.
+1. **New chat.** With no instructions file, ask:
 
-1. With no instructions file, ask:
+   ```text
+   What does this codebase do?
+   ```
 
-   > What does this codebase do?
+   Then, in the same chat:
 
-   Then:
-
-   > Add a function to `src/rainfall/stats.py` that returns the longest run of consecutive dry days (0 mm), with tests.
+   ```text
+   Add a function to `src/rainfall/stats.py` that returns the longest run of consecutive dry days (0 mm), with tests.
+   ```
 
    Watch which files it reads and edits, and which commands it asks to run.
 
 2. Compare the result with `CONTRIBUTING.md`, then select **Undo** in the chat view to reject the agent's changes. Check the Source Control view, and discard anything left over.
 
-3. Start a new chat with **+**, and ask:
+3. **New chat.** Ask:
 
-   > Create an `AGENTS.md` for this repository from `CONTRIBUTING.md` and `pyproject.toml`. Keep it short: how to run the checks, and the conventions you couldn't work out from the code.
+   ```text
+   Create an `AGENTS.md` for this repository from `CONTRIBUTING.md` and `pyproject.toml`. Keep it short: how to run the checks, and the conventions you couldn't work out from the code.
+   ```
 
    Check that the file includes these four rules from `CONTRIBUTING.md`, and add any that are missing:
 
@@ -41,15 +51,15 @@ Make sure **Agent** is selected in the dropdown in the chat box. It edits files,
    - A bug fix needs a test that fails without the fix
    - Changes a user would notice get a line under Unreleased in `CHANGELOG.md`
 
-4. Start another new chat, and ask for something larger:
+4. **New chat.** Ask for the same function again, plus a change to the command-line tool:
 
-   > Add a function to `src/rainfall/stats.py` that returns the longest run of consecutive dry days (0 mm), and include it in the summary that the `rainfall` command prints. Add tests.
+   ```text
+   Add a function to `src/rainfall/stats.py` that returns the longest run of consecutive dry days (0 mm), and include it in the summary that the `rainfall` command prints. Add tests.
+   ```
 
 ### Your turn
 
-1. In a new chat, ask Copilot to create an `AGENTS.md`, with the prompt from step 3 of the demo.
-2. Check it against the four rules in step 3 of the demo, and add any that are missing.
-3. In another new chat, give Copilot the larger request from step 4 and check whether the result follows the rules that apply.
+Do steps 3 and 4 of the demo yourself, and check whether the result follows the four rules.
 
 ## Part 2: Slash commands and skills
 
@@ -59,32 +69,38 @@ You can run a skill yourself by typing `/` and its name. The agent can also load
 
 ### Demo: a slash command
 
-Create `.github/skills/release/SKILL.md`:
+1. Create `.github/skills/release/SKILL.md`:
 
-```markdown
----
-name: release
-description: Prepare a new release of the rainfall package, following the release steps in CONTRIBUTING.md.
-argument-hint: <version, for example 0.4.0>
-disable-model-invocation: true  # only runs when you type /release
----
+   ```markdown
+   ---
+   name: release
+   description: Prepare a new release of the rainfall package, following the release steps in CONTRIBUTING.md.
+   argument-hint: <version, for example 0.4.0>
+   disable-model-invocation: true  # only runs when you type /release
+   ---
 
-# Release rainfall
+   # Release rainfall
 
-Prepare a release with the version number you were given.
+   Prepare a release with the version number you were given.
 
-1. Run `ruff check .`, `ruff format --check .`, `mypy` and `python -m pytest`. If any of them fail, stop and report the failures.
-2. Set the version in `pyproject.toml` and `__version__` in `src/rainfall/__init__.py`.
-3. In `CHANGELOG.md`, move the entries under `## [Unreleased]` into a new section, `## [<version>] - <today's date>`, leaving an empty `## [Unreleased]` section above it. Update the comparison links at the bottom of the file.
-4. In `CITATION.cff`, update `version` and `date-released`.
-5. Don't commit, tag or push. List the files you changed, and suggest the commit message (`chore: release <version>`) and the tag (`v<version>`).
-```
+   1. Run `ruff check .`, `ruff format --check .`, `mypy` and `python -m pytest`. If any of them fail, stop and report the failures.
+   2. Set the version in `pyproject.toml` and `__version__` in `src/rainfall/__init__.py`.
+   3. In `CHANGELOG.md`, move the entries under `## [Unreleased]` into a new section, `## [<version>] - <today's date>`, leaving an empty `## [Unreleased]` section above it. Update the comparison links at the bottom of the file.
+   4. In `CITATION.cff`, update `version` and `date-released`.
+   5. Don't commit, tag or push. List the files you changed, and suggest the commit message (`chore: release <version>`) and the tag (`v<version>`).
+   ```
 
-In Copilot Chat, type `/release 0.4.0` and review the changes it makes. Then select **Undo** in the chat view before moving on.
+2. **New chat.** Type:
+
+   ```text
+   /release 0.4.0
+   ```
+
+3. Review the changes it makes, then select **Undo** in the chat view.
 
 ### Your turn: a skill the agent picks up
 
-1. Create `.github/skills/add-statistic/SKILL.md` with this checklist, taken from `CONTRIBUTING.md`:
+1. Create `.github/skills/add-statistic/SKILL.md`, a checklist taken from `CONTRIBUTING.md`:
 
    ```markdown
    ---
@@ -107,11 +123,14 @@ In Copilot Chat, type `/release 0.4.0` and review the changes it makes. Then sel
    10. Run `ruff check .`, `ruff format --check .`, `mypy` and `python -m pytest`.
    ```
 
-2. In a new chat, without mentioning the skill, ask Copilot:
+2. **New chat.** Without mentioning the skill, ask:
 
-   > Add a function `max_total_rain` that returns the highest total rainfall over any run of a given number of consecutive days.
+   ```text
+   Add a function `max_total_rain` that returns the highest total rainfall over any run of a given number of consecutive days.
+   ```
 
 3. Check whether it read your `SKILL.md` (the chat lists the files it reads), and whether the result follows the checklist.
+
 4. If you have time, select **Undo**, change the description to something vague, such as `Rainfall helpers.`, and try the same request in a new chat.
 
 ## Part 3: Hooks
@@ -120,7 +139,7 @@ A hook runs a command at a fixed point in every agent session. Copilot reads hoo
 
 ### Demo
 
-1. Create `.github/hooks/tests.json`, so the tests run every time the agent finishes and the results are saved to `test-results.txt`:
+1. Create `.github/hooks/tests.json`. It runs the tests every time the agent finishes and saves the results to `test-results.txt`:
 
    ```json
    {
@@ -137,21 +156,43 @@ A hook runs a command at a fixed point in every agent session. Copilot reads hoo
    }
    ```
 
-2. In **Agent**, ask:
+2. **New chat.** Ask:
 
-   > Write a test for `moving_average` that checks the last window is included. Don't change `src/rainfall/stats.py`.
+   ```text
+   Write a test for `moving_average` that checks the last window is included. Don't change `src/rainfall/stats.py`.
+   ```
 
    When the agent finishes, open `test-results.txt`: the new test fails. The existing test passed all along, because it only checks that the result isn't empty.
 
-3. Ask Copilot to fix `moving_average`. When it finishes, `test-results.txt` shows every test passing.
+3. In the same chat, ask:
+
+   ```text
+   Fix `moving_average` so the new test passes.
+   ```
+
+   When it finishes, `test-results.txt` shows every test passing.
 
 ### Your turn
 
 The docstring for `total_rain` says its date range is inclusive.
 
-1. Add the hook file above to your copy.
-2. In **Agent**, ask for a test for `total_rain` based only on its docstring, without changing `src/rainfall/stats.py`. When the agent finishes, open `test-results.txt`: the new test should fail.
-3. Ask Copilot to fix `total_rain`, then check `test-results.txt` again.
+1. Create `.github/hooks/tests.json` as in step 1 of the demo, if you haven't already.
+
+2. **New chat.** Ask:
+
+   ```text
+   Write a test for `total_rain` based only on its docstring. Don't change `src/rainfall/stats.py`.
+   ```
+
+   When the agent finishes, open `test-results.txt`: the new test should fail.
+
+3. In the same chat, ask:
+
+   ```text
+   Fix `total_rain` so the new test passes.
+   ```
+
+   Then check `test-results.txt` again.
 
 ## Part 4: MCP
 
@@ -161,7 +202,7 @@ If your Copilot licence comes through your institution (Copilot Business or Ente
 
 ### Demo
 
-1. Add GitHub's MCP server to `.vscode/mcp.json`:
+1. Create `.vscode/mcp.json`:
 
    ```json
    {
@@ -174,24 +215,60 @@ If your Copilot licence comes through your institution (Copilot Business or Ente
    }
    ```
 
-2. Start it from the Start action VS Code shows above the server in `.vscode/mcp.json`, and sign in to GitHub when asked.
+2. Start the server with the **Start** action that VS Code shows above it in `.vscode/mcp.json`, and sign in to GitHub when asked.
+
 3. Open **Configure Tools** in the chat input and look at the GitHub tools. Some of them create issues, comment and merge pull requests.
-4. The agent only needs to read issues today, so limit the server to the issues tools, read-only, by changing the URL:
+
+4. The agent only needs to read issues, so change the `url` line to the read-only issues tools:
 
    ```json
    "url": "https://api.githubcopilot.com/mcp/x/issues/readonly"
    ```
 
-5. Restart the server, check the tool list again, then ask Copilot:
+5. Restart the server and check the tool list again.
 
-   > What open issues are there on this repository?
+6. **New chat.** Ask:
+
+   ```text
+   What open issues are there on this repository?
+   ```
 
 ### Your turn
 
-1. Add the read-only configuration above to your copy, start the server and sign in.
-2. Ask Copilot to read the issue about `mean` and reproduce it.
-3. Ask for a test that fails because of the bug, check in `test-results.txt` that it does, then ask for the fix.
-4. Ask Copilot to draft a reply to the issue. The read-only server can't post it, so you decide what, if anything, is posted.
+1. Create `.vscode/mcp.json` with the read-only URL, then start the server and sign in:
+
+   ```json
+   {
+     "servers": {
+       "github": {
+         "type": "http",
+         "url": "https://api.githubcopilot.com/mcp/x/issues/readonly"
+       }
+     }
+   }
+   ```
+
+2. **New chat.** Ask:
+
+   ```text
+   Read the open issue about `mean` and reproduce the problem.
+   ```
+
+3. In the same chat, ask for a failing test, check it fails in `test-results.txt`, then ask for the fix:
+
+   ```text
+   Write a test that fails because of this bug. Don't change `src/rainfall/stats.py`.
+   ```
+
+   ```text
+   Fix `mean` so the new test passes.
+   ```
+
+4. In the same chat, ask for a reply. You decide what, if anything, gets posted.
+
+   ```text
+   Draft a reply to the issue. Don't post it.
+   ```
 
 ## Part 5: Recording AI use
 
@@ -223,4 +300,13 @@ an `Assisted-by:` trailer.
 ### Your turn
 
 1. In the Source Control view, stage only your `mean` fix from Part 4 and its test. Leave out `test-results.txt` and anything from earlier parts.
-2. Commit it with a message following the project's convention, a line saying it fixes #2, and an `Assisted-by:` trailer.
+
+2. Commit it with a message like this:
+
+   ```text
+   fix: raise EmptyRecordsError from mean for an empty list
+
+   Fixes #2.
+
+   Assisted-by: GitHub Copilot
+   ```
