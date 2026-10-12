@@ -89,7 +89,7 @@ In Copilot Chat, type `/release 0.4.0` and review the changes it makes. Then sel
    ```markdown
    ---
    name: add-statistic
-   description: Use when adding a new statistic or other public function to the rainfall package.
+   description: Checklist for adding a new statistic to rainfall, such as a total, mean, maximum or count over daily rainfall records. Use whenever adding a public function to src/rainfall/stats.py.
    user-invocable: false  # the agent loads it; it isn't a / command
    ---
 
@@ -109,7 +109,7 @@ In Copilot Chat, type `/release 0.4.0` and review the changes it makes. Then sel
 
 2. In a new chat, without mentioning the skill, ask Copilot:
 
-   > Add a function that returns the highest total rainfall over any run of a given number of consecutive days.
+   > Add a function `max_total_rain` that returns the highest total rainfall over any run of a given number of consecutive days.
 
 3. Check whether it read your `SKILL.md` (the chat lists the files it reads), and whether the result follows the checklist.
 4. If you have time, select **Undo**, change the description to something vague, such as `Rainfall helpers.`, and try the same request in a new chat.
