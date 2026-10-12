@@ -59,10 +59,6 @@ The repository has conventions, set out in `CONTRIBUTING.md` and the tool config
 
 5. Compare the result with the one from step 1. Which of the four rules does it follow now?
 
-### Your turn
-
-Find something the agent still got wrong, add a line about it to `AGENTS.md`, and try the request from step 4 again in a new chat.
-
 ## Part 2: Slash commands and skills
 
 A skill is a folder containing a `SKILL.md` file: a name, a description and instructions, in the open [Agent Skills](https://agentskills.io/specification) format. Copilot reads skills from `.github/skills/`.
